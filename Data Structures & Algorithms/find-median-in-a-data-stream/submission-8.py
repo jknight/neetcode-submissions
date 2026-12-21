@@ -1,0 +1,29 @@
+import heapq
+
+class MedianFinder:
+
+    left = []
+    right = []
+
+    def __init__(self):
+        self.left = []
+        self.right = []
+
+    def addNum(self, num: int) -> None:
+        # Push left
+        heapq.heappush(self.left, -num)
+
+        # Transfer largest from left to right
+        heapq.heappush(self.right, -heapq.heappop(self.left))
+
+        # Rebalance
+        if len(self.right) > len(self.left) + 1:
+            heapq.heappush(self.left, -heapq.heappop(self.right))
+
+    def findMedian(self) -> float:
+        if len(self.left) == len(self.right):
+            return (-self.left[0] + self.right[0]) / 2
+
+        return self.right[0] 
+        
+        
